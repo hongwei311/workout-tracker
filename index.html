@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1115" />
+  <title>Reps — Workout Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏋️</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🏋️ <span>Reps</span></div>
+    <button id="restBtn" class="rest-pill" title="Rest timer">⏱ <span id="restPillTime">Rest</span></button>
+  </header>
+
+  <main id="view"></main>
+
+  <nav class="tabbar">
+    <button class="tab" data-tab="log">＋<small>Log</small></button>
+    <button class="tab" data-tab="history">📒<small>History</small></button>
+    <button class="tab" data-tab="routines">📋<small>Routines</small></button>
+    <button class="tab" data-tab="progress">📈<small>Progress</small></button>
+  </nav>
+
+  <!-- Rest timer overlay -->
+  <div id="restModal" class="modal hidden">
+    <div class="modal-card timer-card">
+      <h3>Rest timer</h3>
+      <div id="timerDisplay" class="timer-display">0:00</div>
+      <div class="timer-presets">
+        <button data-sec="30">30s</button>
+        <button data-sec="60">1:00</button>
+        <button data-sec="90">1:30</button>
+        <button data-sec="120">2:00</button>
+        <button data-sec="180">3:00</button>
+      </div>
+      <div class="timer-controls">
+        <button id="timerMinus" class="btn ghost">−15s</button>
+        <button id="timerToggle" class="btn primary">Start</button>
+        <button id="timerPlus" class="btn ghost">+15s</button>
+      </div>
+      <button id="timerReset" class="btn ghost full">Reset</button>
+      <button class="modal-close" data-close>Done</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
